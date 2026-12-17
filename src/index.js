@@ -218,6 +218,13 @@ looker.plugins.visualizations.add({
         }
         .custom-table .grand-total-row > td {
           background-color: #e2e8f0;
+          position: sticky;
+          bottom: 0;
+          z-index: 12;
+          border-top: 2px solid #64748b;
+        }
+        .custom-table .grand-total-row > td.freeze-col {
+          z-index: 14;
         }
         .custom-table .indent-cell {
           padding-left: 24px;
