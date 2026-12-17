@@ -209,11 +209,27 @@ looker.plugins.visualizations.add({
           font-size: 9px;
         }
         .ts-toolbar {
+          display: flex;
+          align-items: center;
+          gap: 10px;
           padding: 6px 0;
         }
         .ts-count {
           font-size: 11px;
           color: #333333;
+        }
+        .ts-toggle-all {
+          font: inherit;
+          font-size: 11px;
+          padding: 3px 10px;
+          border: 1px solid #cbd5e1;
+          border-radius: 4px;
+          background: #ffffff;
+          color: #334155;
+          cursor: pointer;
+        }
+        .ts-toggle-all:hover {
+          background: #f1f5f9;
         }
         .custom-table tr.is-hidden {
           display: none;
@@ -2374,7 +2390,19 @@ looker.plugins.visualizations.add({
       return `<th${rowSpanAttr} class="number draggable-metric" draggable="true" data-field-name="${escapeAttr(column.id)}" title="${escapeAttr(sortTitle)}" style="background-color: ${headerBg}; color: ${headerFont}; font-size: ${headerFontSize}px; ${borderMatchCss(column.measureName)} ${colCss}"><span class="drag-handle" title="Drag to reorder column">⠿</span>${customLabel}${sortArrow}</th>`;
     };
 
-    let html = `<div class="ts-toolbar"><span class="ts-count">${data.length.toLocaleString("pl-PL")} wierszy</span></div>`;
+    const collapsibleKeys = [];
+    (function collectCollapsible(node) {
+      if (node.depth >= 1 && showsSubtotalRow(node.depth)) collapsibleKeys.push(node.collapseKey);
+      node.children.forEach(collectCollapsible);
+    })(root);
+    const allCollapsed = collapsibleKeys.length > 0 && collapsibleKeys.every(k => collapsedSet.has(k));
+
+    let html = `<div class="ts-toolbar">`;
+    if (showSubtotals && collapsibleKeys.length > 0) {
+      html += `<button type="button" class="ts-toggle-all" data-collapse-all="${allCollapsed ? "0" : "1"}">${allCollapsed ? "Rozwiń wszystko" : "Zwiń wszystko"}</button>`;
+    }
+    html += `<span class="ts-count">${data.length.toLocaleString("pl-PL")} wierszy</span>`;
+    html += `</div>`;
     html += `<table class="custom-table"><thead><tr>`;
     
     // Render Dimension Headers
@@ -2694,6 +2722,16 @@ looker.plugins.visualizations.add({
         ]);
       });
     });
+
+    const toggleAllBtn = container.querySelector(".ts-toggle-all");
+    if (toggleAllBtn) {
+      toggleAllBtn.addEventListener("click", () => {
+        const collapse = toggleAllBtn.getAttribute("data-collapse-all") === "1";
+        self.trigger("updateConfig", [
+          { collapsedGroups: JSON.stringify(collapse ? [...collapsibleKeys].sort() : []) }
+        ]);
+      });
+    }
 
     const alphaSortConfigKeys = {
       "detail-sort-header": "secondarySortDirection",
