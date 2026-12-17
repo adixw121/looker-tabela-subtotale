@@ -2536,10 +2536,10 @@ looker.plugins.visualizations.add({
       if (visibleLevels.length > 1 && frozenLevels.length > 0) {
         // A cell spanning several columns would stick as one block, wider than the frozen area.
         totalLabelCells = visibleLevels
-          .map((level, i) => `<td${classAttr(freezeColClass(level))}>${i === 0 ? "Total" : ""}</td>`)
+          .map((level, i) => `<td${classAttr(freezeColClass(level))}>${i === 0 ? "Sumy" : ""}</td>`)
           .join("");
       } else if (visibleLevels.length > 0) {
-        totalLabelCells = `<td colspan="${visibleLevels.length}"${classAttr(freezeColClass(visibleLevels[0]))}>Total</td>`;
+        totalLabelCells = `<td colspan="${visibleLevels.length}"${classAttr(freezeColClass(visibleLevels[0]))}>Sumy</td>`;
       }
       html += `<tr class="grand-total-row">${totalLabelCells}`;
       const nativeTotalsData = queryResponse.totals_data || {};
