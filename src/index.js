@@ -213,7 +213,7 @@ looker.plugins.visualizations.add({
         }
         .ts-count {
           font-size: 11px;
-          color: #64748b;
+          color: #333333;
         }
         .custom-table tr.is-hidden {
           display: none;
