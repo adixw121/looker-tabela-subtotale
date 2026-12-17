@@ -208,6 +208,13 @@ looker.plugins.visualizations.add({
           color: #64748b;
           font-size: 9px;
         }
+        .ts-toolbar {
+          padding: 6px 0;
+        }
+        .ts-count {
+          font-size: 11px;
+          color: #64748b;
+        }
         .custom-table tr.is-hidden {
           display: none;
         }
@@ -2367,7 +2374,8 @@ looker.plugins.visualizations.add({
       return `<th${rowSpanAttr} class="number draggable-metric" draggable="true" data-field-name="${escapeAttr(column.id)}" title="${escapeAttr(sortTitle)}" style="background-color: ${headerBg}; color: ${headerFont}; font-size: ${headerFontSize}px; ${borderMatchCss(column.measureName)} ${colCss}"><span class="drag-handle" title="Drag to reorder column">⠿</span>${customLabel}${sortArrow}</th>`;
     };
 
-    let html = `<table class="custom-table"><thead><tr>`;
+    let html = `<div class="ts-toolbar"><span class="ts-count">${data.length.toLocaleString("pl-PL")} wierszy</span></div>`;
+    html += `<table class="custom-table"><thead><tr>`;
     
     // Render Dimension Headers
     // Level 1 has no alphabetical sort. The detail column sorts rows within the deepest
